@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: el-gran-desafio-ws
+    runtime: node
+    rootDir: ws-server
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MAX_ROOMS
+        value: "100"
+      - key: REDIS_URL
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
